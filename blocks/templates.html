@@ -73,6 +73,30 @@
     </a>
 </template>
 
+<!-- Song Download Template -->
+<template id="song-download-template">
+    <div class="pad-sm">
+        <h3 data-field="title"></h3>
+        <p class="eyebrow" data-field="date"></p>
+        <a href="#" download class="button" data-field="link">Download .wav</a>
+    </div>
+</template>
+
+<!-- Live Video Template -->
+<template id="live-video-template">
+    
+    <div class="video-embed">
+        <iframe
+            data-field="embed"
+            src=""
+            title=""
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+        </iframe>
+    </div>
+</template>
+
 <!-- Merch Card Template -->
 <template id="merch-card-template">
     <a class="card stack pad-sm" href="#" target="_blank" data-field="link">

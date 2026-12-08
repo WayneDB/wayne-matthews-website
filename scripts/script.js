@@ -364,7 +364,9 @@ document.addEventListener("partials:loaded", () => {
     document.querySelectorAll('[data-render="tour-dates"]').forEach(container => { renderTourDates(container); });
     document.querySelectorAll('[data-render="merch"]').forEach(container => { renderMerch(container); });
     document.querySelectorAll('[data-render="press-photos"]').forEach(container => { renderPressPhotos(container); });
-    
+    document.querySelectorAll('[data-render="live-videos"]').forEach(container => { renderLiveVideos(container); });
+    document.querySelectorAll('[data-render="song-downloads"]').forEach(container => { renderSongDownloads(container); });
+
     applyLanguage();
 });
 
@@ -385,6 +387,28 @@ function renderVideos(container) {
         })
         .catch(error => {
             console.error("Error loading release cards:", error);
+            showLoadError(container);
+        });
+}
+
+function renderSongDownloads(container) {
+    getSortedReleases()
+        .then(releases => {
+            const template = document.getElementById("song-download-template");
+
+            for (const release of releases)
+            {
+                const clone = template.content.cloneNode(true);
+            
+                clone.querySelector('[data-field="title"]').textContent = release.title;
+                clone.querySelector('[data-field="link"]').href = '/music/wav/Wayne Matthews - ' + release.title + '.wav';
+                
+                container.appendChild(clone);
+            }
+
+        })
+        .catch(error => {
+            console.error("Error loading downloads:", error);
             showLoadError(container);
         });
 }
@@ -512,6 +536,27 @@ function renderTourDates(container) {
         .catch(error => {
             console.error("Error loading release cards:", error);
             showLoadError(container, "Couldn't check upcoming tour dates — try refreshing the page.");
+        });
+}
+
+// LIVE VIDEOS
+function renderLiveVideos(container) {
+    fetchJSON("data/live-videos.json")
+        .then(videos => {
+            const template = document.getElementById("live-video-template");
+
+            videos.forEach(video => {
+                const clone = template.content.cloneNode(true);
+                const embed = clone.querySelector('[data-field="embed"]');
+                embed.src = `https://www.youtube-nocookie.com/embed/${video.videoId}`;
+                embed.title = video.title;
+
+                container.appendChild(clone);
+            });
+        })
+        .catch(error => {
+            console.error("Error loading live videos:", error);
+            showLoadError(container, "Couldn't load live videos — try refreshing the page.");
         });
 }
 

@@ -10,6 +10,14 @@
     --text-light: #DED3C4;
     --text-dark: #242321;
 
+    /*
+    --primary: #319B45;
+    --secondary: #B7D96C;
+    --background-dark: #153D22;
+    --background-light: #EFF3E5;
+    --text-light: #EFF3E5;
+    --text-dark: #243326;*/
+
     --font-display: 'Cormorant Garamond', serif;
     --font-body: 'Montserrat', sans-serif;
 
@@ -162,7 +170,8 @@ section {
 h1 { 
     font-family: var(--font-display);
     font-weight: var(--weight-semibold);
-    font-size: clamp(3rem, 8vw, 6rem); 
+    font-size: clamp(3rem, 8vw, 6rem);
+    margin-top: var(--space-sm);
 }
 h2 { 
     align-self: flex-start;
@@ -170,7 +179,7 @@ h2 {
     font-family: var(--font-display);
     font-weight: var(--weight-semibold);
     font-size: clamp(2.5rem, 7vw, 5rem);
-    margin-bottom: var(--space-md);
+    margin-bottom: var(--space-sm);
 }
 h3 { 
     font-family: var(--font-display);
@@ -320,6 +329,7 @@ button:hover {
 }
 
 .card {
+    background: var(--background-dark);
     position: relative;
     transition: transform var(--transition), border-color var(--transition), filter var(--transition);
     cursor: pointer;
@@ -353,6 +363,13 @@ button:hover {
 .cover-img {
     width: min(280px, 60vw);
     aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+}
+
+.live-video {
+    width: min(512px, 60vw);
+    aspect-ratio: 16 / 9;
     object-fit: cover;
     display: block;
 }
